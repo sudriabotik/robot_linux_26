@@ -1,0 +1,12 @@
+[submodule "C_structures_box"]
+	path = C_structures_box
+	url = https://github.com/BOX268/C_structures_box.git
+[submodule "C_algorithms_box"]
+	path = C_algorithms_box
+	url = https://github.com/BOX268/C_algorithms_box.git
+[submodule "CANopenLinux"]
+	path = CANopenLinux
+	url = https://github.com/CANopenNode/CANopenLinux.git
+[submodule "lib_robot_2"]
+	path = lib_robot_2
+	url = https://github.com/sudriabotik/lib_robot_2.git
