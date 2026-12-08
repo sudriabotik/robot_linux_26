@@ -3,7 +3,7 @@ project(robot_linux VERSION 0.1.0 LANGUAGES C)
 
 option(DEBUG "enable compiler debug flags and a DEBUG preprocessor definition" OFF)
 
-message("\n## C structures box library\n")
+message("\n## ROBOT LINUX 26\n")
 
 set(CMAKE_MESSAGE_LOG_LEVEL "DEBUG")
 set(ROBOT_LINUX_COMPILER_FLAGS "-Wall -Wextra -Wno-unused-parameter -u _printf_float")
@@ -25,12 +25,21 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 set(CMAKE_PROJECT_NAME robot_linux)
 add_executable(${CMAKE_PROJECT_NAME})
 
+
+# Add subdirectories of CMake dependencies
+
+add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/C_structures_box/)
+add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/lib_robot_2/)
+
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 	${CMAKE_CURRENT_LIST_DIR}/inc/
 	${CMAKE_CURRENT_LIST_DIR}/CANopenLinux/
 	${CMAKE_CURRENT_LIST_DIR}/CANopenLinux/CANopenNode/
 	${CMAKE_CURRENT_LIST_DIR}/canopen_od/
+
+	${CSB_INCLUDE_DIRECTORIES}
+	${LR_INCLUDE_DIRECTORIES}
 )
 
 set(CANOPEN_SOURCES 
@@ -77,4 +86,5 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	${CMAKE_CURRENT_LIST_DIR}/canopen_od/OD.c
 
 )
+
 
