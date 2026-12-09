@@ -15,6 +15,8 @@
 
 int canopen_init();
 
+int canopen_update();
+
 int canopen_close();
 
 #endif

@@ -12,7 +12,15 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 
-	sleep(1);
+	for (int i = 0; i < 100; i++)
+	{
+		if (canopen_update() != 0)
+		{
+			printf("reset\f");
+			break;
+		}
+		usleep(100000);
+	}
 
 	err = canopen_close();
 	if (err != 0)

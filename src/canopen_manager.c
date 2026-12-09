@@ -1,6 +1,8 @@
 #include "canopen_manager.h"
 
+#include "301/CO_NMT_Heartbeat.h"
 #include "301/CO_driver.h"
+#include "CO_epoll_interface.h"
 #include "OD.h"
 
 #include <net/if.h>
@@ -8,10 +10,12 @@
 #include <syslog.h>
 #include <threads.h>
 
+// https://canopennode.github.io
+
 // using a simple single-thread config for now
 
 #define REFRESH_INTERVAL 100000
-#define NODE_ID 0
+#define NODE_ID 1
 
 /* default values for CO_CANopenInit() */
 #ifndef NMT_CONTROL
@@ -35,7 +39,7 @@
 #define OD_STATUS_BITS NULL
 #endif
 
-static char *_can_device_name = "vcan0";
+static char *_can_device_name = "can0";
 
 // socketcan ptr
 static CO_CANptrSocketCan_t _can_ptr = {0};
@@ -64,7 +68,7 @@ void log_printf(int priority, const char *format, ...)
 		vsnprintf(buf + len, sizeof(buf) - len - 2, format, ap);
 		va_end(ap);
 
-		printf("error log :\n%s\n", buf);
+		printf("[CANopenNode] log :\n%s\n", buf);
 }
 
 int canopen_init()
@@ -131,6 +135,24 @@ int canopen_init()
 
 	/* start CAN */
 	CO_CANsetNormalMode(_co->CANmodule);
+
+	return 0;
+}
+
+int canopen_update()
+{
+	CO_NMT_reset_cmd_t reset;
+
+	CO_epoll_wait(&_epoll_handle);
+
+	CO_epoll_processMain(&_epoll_handle, _co, 0, &reset);
+
+	CO_epoll_processLast(&_epoll_handle);
+
+	if (reset != CO_RESET_NOT)
+	{
+		return 1;
+	}
 
 	return 0;
 }
